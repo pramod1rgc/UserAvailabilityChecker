@@ -1,0 +1,47 @@
+.checker-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  font-family: sans-serif;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.form-control {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  
+  &:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+}
+.status-message {
+  display: block;
+  margin-top: 10px;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.idle { color: #666; }
+.checking { color: #007bff; display: flex; align-items: center; gap: 8px; }
+.available { color: #28a745; }
+.taken { color: #dc3545; }
+
+/* Simple CSS Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #007bff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

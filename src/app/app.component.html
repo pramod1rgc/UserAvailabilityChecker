@@ -1,0 +1,42 @@
+<!-- src/app/components/availability-checker/availability-checker.component.html -->
+<div class="checker-container">
+  <h2>Choose a Username</h2>
+  
+  <div class="input-wrapper">
+    <label for="username">Username:</label>
+    <input 
+      id="username" 
+      type="text" 
+      class="form-control" 
+      [formControl]="usernameControl"
+      placeholder="Try 'admin' or 'test'..."
+      autocomplete="off"
+    />
+  </div>
+
+  <!-- State Feedback UI -->
+  <div class="status-message" [ngSwitch]="status()">
+    
+    <!-- IDLE STATE -->
+    <span *ngSwitchCase="'idle'" class="idle">
+      Please enter a username(Idle State).
+    </span>
+
+    <!-- CHECKING STATE -->
+    <span *ngSwitchCase="'checking'" class="checking">
+      <span class="spinner"></span> Checking availability...
+    </span>
+
+    <!-- AVAILABLE STATE -->
+    <span *ngSwitchCase="'available'" class="available">
+      ✅ Username is available!
+    </span>
+
+    <!-- TAKEN STATE -->
+    <span *ngSwitchCase="'taken'" class="taken">
+      ❌ Username is already taken.
+    </span>
+
+  </div>
+   <button type="submit" [disabled]="!usernameControl.valid"  (click) = "save()">Save</button>
+</div>
